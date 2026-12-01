@@ -110,3 +110,14 @@ test("Old Goa is the third region, also found as 'central'; every real village s
   const regions = ["North Goa", "Old Goa", "South Goa"].map((r) => regionSearch(r)!);
   for (const v of live) assert.equal(regions.filter((m) => m(`Goa ${v}`)).length, 1, v);
 });
+
+test("area pages carry town-specific price and distance facts, and never a zero price", () => {
+  const mk = (city: string, bedrooms: number, price: number, lat: number): PlaceListing => ({ ...stay(city, lat, 73.78), id: `${city}${bedrooms}${price}`, bedrooms, price_per_night: price });
+  const data = [mk("Assagao", 2, 10000, 15.6), mk("Assagao", 3, 20000, 15.6), mk("Assagao", 2, 0, 15.6), mk("Siolim", 2, 5000, 15.62), mk("Siolim", 2, 6000, 15.62)];
+  const page = buildPlacePage(data, "assagao")!;
+  const text = page.intro.join(" ");
+  assert.match(text, /₹10,700 for 2 bedrooms, ₹21,400 for 3 bedrooms/);
+  assert.match(text, /Siolim \(about \d+ km\)/);
+  assert.doesNotMatch(text + page.description, /₹0\b/);
+  assert.doesNotMatch(buildPlacePage(data, "goa")!.intro.join(" "), /By size in/);
+});

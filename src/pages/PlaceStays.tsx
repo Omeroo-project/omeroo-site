@@ -20,7 +20,7 @@ import {
 // listings by api/_lib/places.ts (the same code the crawler version uses).
 
 const COLUMNS =
-  "id, title, city, state, price_per_night, images, max_guests, bedrooms, amenities, space_type, pets_allowed, host_email";
+  "id, title, city, state, price_per_night, images, max_guests, bedrooms, amenities, space_type, pets_allowed, host_email, latitude, longitude";
 
 const toArray = (raw: unknown): string[] => {
   if (Array.isArray(raw)) return raw.filter((x): x is string => typeof x === "string");

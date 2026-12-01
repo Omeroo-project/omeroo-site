@@ -176,7 +176,7 @@ export default function Goa() {
         Goa's spiritual side is a treasure trove of experiences, from historic temples to serene mosques, and a plethora of philosophical and wellness activities. While it may not be as heavily promoted as its party scene, spiritual tourism in Goa offers a unique and enriching experience for those seeking a deeper connection with themselves and the local culture. The state's relaxed atmosphere, beautiful landscapes, and welcoming locals make it a great destination for travelers looking to unwind and rejuvenate. If you're a traveler seeking a meaningful and off-the-beaten-path experience, Goa's spiritual tourism scene is definitely worth exploring. However, if you're solely looking for a party-centric vacation, you might want to reconsider. Overall, Goa's spiritual side is a valuable experience that awaits discovery, and I highly recommend it to anyone looking to immerse themselves in the state's rich cultural heritage.
       </p>
       <p>
-        Want to list your villa on Wayzyy? Email us at hello@wayzyy.com — Wayzyy is launching soon in Goa.
+        Want to list your villa on Wayzyy? Email us at hello@wayzyy.com — Wayzyy is now live in Goa.
       </p>
     </BlogLayout>
   );

@@ -7,6 +7,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { RelatedGuides } from "./RelatedGuides";
 
 import { BlogPostMeta } from "@/lib/blogPosts";
+import { AREA_GUIDES } from "@/data/areaGuides";
 
 interface BlogLayoutProps {
   post?: BlogPostMeta;
@@ -36,6 +37,8 @@ export function BlogLayout(props: BlogLayoutProps) {
     damping: 30,
     mass: 0.4,
   });
+
+  const areaStays = AREA_GUIDES.find((g) => g.guide === path.replace(/\/$/, ""));
 
   const post = props.post;
   const title = props.title || post?.title || "";
@@ -157,6 +160,14 @@ export function BlogLayout(props: BlogLayoutProps) {
         <div className="container max-w-3xl py-12 sm:py-16">
           <div className="policy-content">{children}</div>
 
+          {areaStays?.stays && (
+            <p className="mt-12 text-sm">
+              <Link to={areaStays.stays} className="font-semibold text-ember underline underline-offset-4">
+                See villas and holiday rentals in {areaStays.area}
+              </Link>
+            </p>
+          )}
+
           <RelatedGuides currentSlug={path.replace(/^\/blog\//, "").replace(/\/$/, "")} />
 
           <div className="mt-16 rounded-2xl border border-border bg-card/40 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -167,7 +178,7 @@ export function BlogLayout(props: BlogLayoutProps) {
                 <a href="mailto:hello@wayzyy.com" className="text-ember hover:underline font-medium">
                   hello@wayzyy.com
                 </a>{" "}
-               - Wayzyy is launching soon in Goa.
+               - Wayzyy is now live in Goa.
               </p>
             </div>
             <div className="flex items-center gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-border/40">

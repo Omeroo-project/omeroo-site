@@ -264,7 +264,7 @@ async function renderPreviewJson(req: VercelRequest, res: VercelResponse) {
 }
 
 // ── Place and type pages for crawlers: /anjuna/stays, /goa/stays/villas ... ──
-const PLACE_COLUMNS = "id, title, city, state, price_per_night, images, max_guests, bedrooms, amenities, space_type, pets_allowed, host_email";
+const PLACE_COLUMNS = "id, title, city, state, price_per_night, images, max_guests, bedrooms, amenities, space_type, pets_allowed, host_email, latitude, longitude";
 
 async function fetchPublicListings(): Promise<PlaceListing[] | null> {
   const supabaseUrl = process.env.SUPABASE_URL;

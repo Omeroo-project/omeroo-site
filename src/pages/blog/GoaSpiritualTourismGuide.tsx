@@ -301,7 +301,7 @@ export default function GoaSpiritualTourismGuide() {
             <a href="mailto:hello@wayzyy.com" className="text-ember underline font-medium">
               hello@wayzyy.com
             </a>{" "}
-           - Wayzyy is launching soon across Goa.
+           - Wayzyy is now live across Goa.
           </div>
         </section>
       </div>

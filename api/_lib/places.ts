@@ -204,6 +204,16 @@ function topAmenities(list: PlaceListing[], limit = 8) {
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit).map(([name, count]) => ({ name, count }));
 }
 
+/** The lowest guest nightly price for each bedroom count among these stays. */
+export function startingPricesBySize(list: PlaceListing[]): { bedrooms: number; from: number }[] {
+  const best = new Map<number, number>();
+  for (const p of list) {
+    const b = p.bedrooms ?? 0, price = guestPrice(p.price_per_night);
+    if (b > 0 && price > 0 && price < (best.get(b) ?? Infinity)) best.set(b, price);
+  }
+  return [...best.entries()].sort((a, b) => a[0] - b[0]).map(([bedrooms, from]) => ({ bedrooms, from }));
+}
+
 /** Everything one page needs, or null if the address isn't a real page. */
 export function buildPlacePage(all: PlaceListing[], placeSlug: string, catSlug?: string): PlacePage | null {
   const scope = scopeListings(all, placeSlug);
@@ -217,9 +227,10 @@ export function buildPlacePage(all: PlaceListing[], placeSlug: string, catSlug?:
     .sort((a, b) => (b.images?.length ?? 0) - (a.images?.length ?? 0) || Number(a.price_per_night) - Number(b.price_per_night));
 
   const n = list.length;
-  const prices = list.map((p) => guestPrice(p.price_per_night));
-  const min = n ? Math.min(...prices) : 0;
-  const max = n ? Math.max(...prices) : 0;
+  // A listing without a base price must not turn "from" prices into ₹0.
+  const prices = list.map((p) => guestPrice(p.price_per_night)).filter((x) => x > 0);
+  const min = prices.length ? Math.min(...prices) : 0;
+  const max = prices.length ? Math.max(...prices) : 0;
   const guests = list.map((p) => p.max_guests ?? 0).filter(Boolean);
   const gMin = guests.length ? Math.min(...guests) : 0;
   const gMax = guests.length ? Math.max(...guests) : 0;
@@ -257,6 +268,17 @@ export function buildPlacePage(all: PlaceListing[], placeSlug: string, catSlug?:
     if (petN) bits.push(`${petN} ${petN === 1 ? "welcomes" : "welcome"} pets`);
     if (bits.length) intro.push(`${bits.join(", ")}.`);
     if (cat?.intro) intro.push(...cat.intro);
+    if (scope.kind === "area" && !cat) {
+      // Facts only true of this town, so area pages aren't one template with the name swapped.
+      const sizes = startingPricesBySize(list);
+      if (sizes.length >= 2) {
+        intro.push(`By size in ${scope.name}, usual nightly rates start at ${sizes.map((s) => `${inr(s.from)} for ${s.bedrooms} bedroom${s.bedrooms === 1 ? "" : "s"}`).join(", ")}. Rates change by date.`);
+      }
+      const near = nearbyPlaces(all, { city: scope.name }, 3).nearby.filter((p) => p.km !== null);
+      if (near.length) {
+        intro.push(`Closest other areas with stays, in a straight line: ${near.map((p) => `${p.label} (about ${p.km} km)`).join(", ")}.`);
+      }
+    }
     intro.push("Every stay shows the full price before you decide, and hosts on Wayzyy keep 100% of their nightly rate.");
   }
 

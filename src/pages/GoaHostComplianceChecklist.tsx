@@ -422,7 +422,7 @@ export default function GoaHostComplianceChecklist() {
               <a href="mailto:hello@wayzyy.com" className="text-ember hover:underline">
                 hello@wayzyy.com
               </a>{" "}
-             - Wayzyy is launching soon in Goa.
+             - Wayzyy is now live in Goa.
             </p>
           </div>
         </div>
