@@ -7,7 +7,8 @@ import { ThemeToggle } from "./theme-toggle";
 import { RelatedGuides } from "./RelatedGuides";
 
 import { BlogPostMeta } from "@/lib/blogPosts";
-import { AREA_GUIDES } from "@/data/areaGuides";
+import { AREA_GUIDES, GUIDE_PLACE_FALLBACK } from "@/data/areaGuides";
+import { GuideStays } from "./GuideStays";
 
 interface BlogLayoutProps {
   post?: BlogPostMeta;
@@ -38,7 +39,11 @@ export function BlogLayout(props: BlogLayoutProps) {
     mass: 0.4,
   });
 
-  const areaStays = AREA_GUIDES.find((g) => g.guide === path.replace(/\/$/, ""));
+  const guidePath = path.replace(/\/$/, "");
+  const areaStays = AREA_GUIDES.find((g) => g.guide === guidePath);
+  const fallback = GUIDE_PLACE_FALLBACK[guidePath];
+  const stayPlace = areaStays?.stays?.split("/")[1] ?? fallback?.place;
+  const stayArea = areaStays?.area ?? fallback?.area ?? "";
 
   const post = props.post;
   const title = props.title || post?.title || "";
@@ -159,6 +164,8 @@ export function BlogLayout(props: BlogLayoutProps) {
 
         <div className="container max-w-3xl py-12 sm:py-16">
           <div className="policy-content">{children}</div>
+
+          {stayPlace && <GuideStays place={stayPlace} area={stayArea} />}
 
           {areaStays?.stays && (
             <p className="mt-12 text-sm">

@@ -26,6 +26,16 @@ export const AREA_GUIDES: AreaGuide[] = [
   { area: "Galgibaga", vibe: "Untouched beach", blurb: "One of Goa's emptiest beaches, a protected turtle-nesting site.", guide: "/blog/galgibaga-beach-goa-guide" },
 ];
 
+// Area guides with no place page of their own point at the region page instead.
+export const GUIDE_PLACE_FALLBACK: Record<string, { place: string; area: string }> = {
+  "/blog/palolem-beach-south-goa-guide": { place: "south-goa", area: "Palolem" },
+  "/blog/agonda-beach-south-goa-guide": { place: "south-goa", area: "Agonda" },
+  "/blog/patnem-beach-south-goa-guide": { place: "south-goa", area: "Patnem" },
+  "/blog/cola-beach-goa-guide": { place: "south-goa", area: "Cola" },
+  "/blog/galgibaga-beach-goa-guide": { place: "south-goa", area: "Galgibaga" },
+  "/blog/fontainhas-goa-guide": { place: "goa", area: "Fontainhas" },
+};
+
 export const TRIP_GUIDES = [
   { title: "Goa beaches, ranked", to: "/blog/goa-beaches-guide" },
   { title: "Nightlife guide", to: "/blog/goa-nightlife-guide" },
