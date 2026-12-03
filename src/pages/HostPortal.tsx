@@ -315,7 +315,7 @@ function HostIntro({ onGetStarted }: { onGetStarted: () => void }) {
       <div className="rounded-3xl border border-border bg-card/50 p-8 sm:p-10 text-center space-y-4 shadow-lg">
         <h3 className="font-display text-2xl font-bold text-foreground">Ready to take control of your rental business?</h3>
         <p className="text-sm text-muted-foreground max-w-md mx-auto">
-          Join over 50+ trusted Goa hosts listing their villas and apartments directly on Wayzyy.
+          Join the Goa hosts listing their villas and apartments directly on Wayzyy.
         </p>
         <div className="pt-2">
           <Button onClick={onGetStarted} size="lg" className="bg-ember text-white hover:bg-ember/90 px-8 py-3 rounded-xl font-medium">

@@ -14,12 +14,14 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { AssistantPanel } from "@/components/assistant/AssistantPanel";
 import { mp } from "@/lib/mixpanel";
+import { ConsentBanner } from "@/components/ConsentBanner";
 const Index = lazy(() => import("./pages/Index"));
 import NotFound from "./pages/NotFound";
 // PropertyShare's route is superseded by PropertyDetail (below), which
 // already owns /property/:propertyId on this branch.
 const HostPreview = lazy(() => import("./pages/HostPreview"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 const DeleteAccount = lazy(() => import("./pages/DeleteAccount"));
 const PaymentRefundPolicy = lazy(() => import("./pages/PaymentRefundPolicy"));
 const HostTerms = lazy(() => import("./pages/HostTerms"));
@@ -180,6 +182,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <RouteAnalytics />
+          <ConsentBanner />
           <SmoothScroll>
             <ScrollToTop />
             <div className="pb-24 sm:pb-0">
@@ -226,6 +229,7 @@ const App = () => (
               <Route path="/host-onboarding/status" element={<HostOnboardingRedirect />} />
               <Route path="/host-preview/:hostId" element={<HostPreview />} />
               <Route path="/privacy" element={<PrivacyPolicy />} />
+              <Route path="/cookies" element={<CookiePolicy />} />
               <Route path="/delete-account" element={<DeleteAccount />} />
               <Route path="/payment-refund" element={<PaymentRefundPolicy />} />
               <Route path="/host-terms" element={<HostTerms />} />

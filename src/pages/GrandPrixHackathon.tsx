@@ -456,7 +456,7 @@ export default function GrandPrixHackathon() {
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               {[
                 { stat: "~2%", label: "Effective host fee", sub: "against roughly 15-17% on the global platforms" },
-                { stat: "50+", label: "Hosts onboarded", sub: "with 500+ properties, all before we've launched" },
+                { stat: "0%", label: "Host commission", sub: "hosts keep 100% of their nightly rate" },
                 { stat: "100%", label: "Verified both ways", sub: "hosts and guests, through Aadhaar and DigiLocker" },
               ].map((s) => (
                 <Reveal key={s.label} delay={0.04}>
@@ -603,7 +603,7 @@ export default function GrandPrixHackathon() {
             <Reveal>
               <h2 className="text-center font-display text-2xl font-bold sm:text-3xl">What we're looking for</h2>
               <p className="mx-auto mt-3 max-w-xl text-center text-sm text-muted-foreground sm:text-base">
-                50+ hosts and 500+ properties are already on Wayzyy, pre-launch. Here's how to
+                Hosts across Goa are already listing on Wayzyy, pre-launch. Here's how to
                 make your pitch count.
               </p>
             </Reveal>

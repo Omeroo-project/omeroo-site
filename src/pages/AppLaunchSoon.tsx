@@ -36,9 +36,7 @@ export default function AppLaunchSoon() {
               <span className="text-ember">live very soon.</span>
             </h1>
             <p className="max-w-lg mx-auto text-muted-foreground text-base sm:text-lg leading-relaxed">
-              Our team is now trying their best to get in front of your eyes. With over{" "}
-              <strong className="text-foreground">500 properties</strong> and{" "}
-              <strong className="text-foreground">50 hosts</strong>, we are increasing the numbers before our launch so that we have options for all your needs.
+              Our team is now trying their best to get in front of your eyes. We are adding verified Goa stays ahead of launch so that we have options for all your needs.
             </p>
           </motion.div>
 

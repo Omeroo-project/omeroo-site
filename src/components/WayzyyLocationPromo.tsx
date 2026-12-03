@@ -61,7 +61,7 @@ export function WayzyyLocationPromo({ title, description }: { title?: string; de
           )}
         </p>
         <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-          Our team is working hard to get in front of your eyes. With over <strong>500 properties</strong> and <strong>50 hosts</strong> already onboarding, we are increasing the options before our launch so that we have choices for all your travel needs.
+          Our team is working hard to get in front of your eyes. We are adding verified Goa stays ahead of launch so that there are choices for all your travel needs.
         </p>
 
         <div className="pt-2">

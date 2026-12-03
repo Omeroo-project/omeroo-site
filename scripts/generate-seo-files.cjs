@@ -59,6 +59,7 @@ const staticRoutes = [
   { url: '/blog', priority: '0.9', changefreq: 'daily' },
   { url: '/explore', priority: '0.8', changefreq: 'monthly' },
   { url: '/privacy', priority: '0.5', changefreq: 'yearly' },
+  { url: '/cookies', priority: '0.3', changefreq: 'yearly' },
   { url: '/payment-refund', priority: '0.5', changefreq: 'yearly' },
   { url: '/host-terms', priority: '0.5', changefreq: 'yearly' },
   { url: '/guest-terms', priority: '0.5', changefreq: 'yearly' },
