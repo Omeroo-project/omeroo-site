@@ -74,6 +74,7 @@ export function SiteFooter() {
                 <p className="text-[10px] sm:text-xs uppercase tracking-widest text-muted-foreground/60 font-semibold mb-0.5">Legal</p>
                 <Link className="text-muted-foreground hover:text-foreground transition-colors" to="/policies">Policies</Link>
                 <Link className="text-muted-foreground hover:text-foreground transition-colors" to="/privacy">Privacy Policy</Link>
+                <Link className="text-muted-foreground hover:text-foreground transition-colors" to="/cookies">Cookie Policy</Link>
               </div>
 
               <div className="flex flex-col gap-1.5">

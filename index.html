@@ -3,6 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <!-- Google Tag Manager -->
+    <script>
+      // Consent Mode: deny analytics and ads until the visitor accepts (see src/lib/consent.ts).
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      var wzConsent = "denied";
+      try { if (localStorage.getItem("wayzyy_consent") === "granted") wzConsent = "granted"; } catch (e) {}
+      gtag("consent", "default", {
+        ad_storage: wzConsent, ad_user_data: wzConsent, ad_personalization: wzConsent,
+        analytics_storage: wzConsent, wait_for_update: 500
+      });
+    </script>
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -81,7 +92,7 @@
       },
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wayzyy.com/?city={search_term_string}",
+        "target": "https://wayzyy.com/explore?city={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }

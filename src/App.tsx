@@ -7,19 +7,21 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { AssistantPanel } from "@/components/assistant/AssistantPanel";
 import { mp } from "@/lib/mixpanel";
+import { ConsentBanner } from "@/components/ConsentBanner";
 const Index = lazy(() => import("./pages/Index"));
 import NotFound from "./pages/NotFound";
 // PropertyShare's route is superseded by PropertyDetail (below), which
 // already owns /property/:propertyId on this branch.
 const HostPreview = lazy(() => import("./pages/HostPreview"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 const DeleteAccount = lazy(() => import("./pages/DeleteAccount"));
 const PaymentRefundPolicy = lazy(() => import("./pages/PaymentRefundPolicy"));
 const HostTerms = lazy(() => import("./pages/HostTerms"));
@@ -146,7 +148,6 @@ const WaitlistChooser = lazy(() => import("./pages/WaitlistChooser"));
 const WaitlistTravelers = lazy(() => import("./pages/WaitlistTravelers"));
 const HostOnboardingDoc = lazy(() => import("./pages/HostOnboardingDoc"));
 import ExploreStays from "./pages/ExploreStays";
-const GoaStaysPublic = lazy(() => import("./pages/GoaStaysPublic"));
 const VerifyIdentity = lazy(() => import("./pages/VerifyIdentity"));
 const HostPricing = lazy(() => import("./pages/HostPricing"));
 const PropertyDetail = lazy(() => import("./pages/PropertyDetail"));
@@ -184,6 +185,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <RouteAnalytics />
+          <ConsentBanner />
           <SmoothScroll>
             <ScrollToTop />
             <div className="pb-24 sm:pb-0">
@@ -195,7 +197,7 @@ const App = () => (
               {/* Public, no-login, live-data-only browse page for sending a
                   clean link to a client - never mixes in MOCK_PROPERTIES or
                   the two seed/demo host accounts the way /stays does. */}
-              <Route path="/goa-stays" element={<GoaStaysPublic />} />
+              <Route path="/goa-stays" element={<Navigate to="/goa/stays" replace />} />
               {/* Place and type pages: /goa/stays, /anjuna/stays, /goa/stays/villas ... */}
               <Route path="/:place/stays" element={<PlaceStays />} />
               <Route path="/:place/stays/:cat" element={<PlaceStays />} />
@@ -230,6 +232,7 @@ const App = () => (
               <Route path="/host-onboarding/status" element={<HostOnboardingRedirect />} />
               <Route path="/host-preview/:hostId" element={<HostPreview />} />
               <Route path="/privacy" element={<PrivacyPolicy />} />
+              <Route path="/cookies" element={<CookiePolicy />} />
               <Route path="/delete-account" element={<DeleteAccount />} />
               <Route path="/payment-refund" element={<PaymentRefundPolicy />} />
               <Route path="/host-terms" element={<HostTerms />} />

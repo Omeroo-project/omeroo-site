@@ -72,7 +72,7 @@ export default function HotelsInGoa() {
             right call for a one-night stay, a solo or work trip, or if you want a 24-hour front desk and a resort pool. For
             families, groups and anyone staying three nights or more, a verified villa, apartment or BnB usually gives you more
             space and a kitchen for the same budget. The catch with BnBs has always been trust. That's the gap{" "}
-            <Link to="/goa-stays" className={ext}>
+            <Link to="/goa/stays" className={ext}>
               Wayzyy's verified Goa stays
             </Link>{" "}
             are built to close: ID-verified hosts, properties checked before they go live, and a 7% guest fee that's included
@@ -272,7 +272,7 @@ export default function HotelsInGoa() {
         </ul>
         <p>
           If a villa or homestay fits your trip better than a hotel,{" "}
-          <Link to="/goa-stays" className={ext}>
+          <Link to="/goa/stays" className={ext}>
             browse verified Goa stays on Wayzyy
           </Link>
           , with real photos and prices and no login needed. If a hotel fits better, book the hotel. Either way, you'll now

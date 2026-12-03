@@ -58,12 +58,15 @@ export const trackPurchase = (
   stay: TrackedStay,
   opts: { transactionId: string; tax: number; coupon?: string | null; status: "confirmed" | "requested" },
 ) =>
-  send("purchase", {
+  // Only a confirmed booking is a `purchase` (the event the Google Ads / Meta tags
+  // in GTM optimise on). A request-to-book is paid up front but the host can still
+  // decline and refund it, so it is sent as a separate, secondary event.
+  // The host-accepted confirmation for a request still has to come from the
+  // backend (it is not visible to the browser); see the Phase 0 notes.
+  send(opts.status === "confirmed" ? "purchase" : "booking_request_paid", {
     ...base(stay),
     transaction_id: opts.transactionId,
     tax: round2(opts.tax),
     ...(opts.coupon ? { coupon: opts.coupon } : {}),
-    // Request-to-book stays are paid up front but the host can still decline
-    // (which refunds), so reports can split the two.
     booking_status: opts.status,
   });

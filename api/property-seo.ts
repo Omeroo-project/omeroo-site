@@ -206,14 +206,22 @@ async function renderSitemap(res: VercelResponse) {
   const admin = createClient(supabaseUrl, serviceKey);
   const { data, error } = await admin
     .from("properties")
-    .select("id, title, city, state, images, updated_at, host_email")
+    .select("id, title, city, state, images, updated_at, host_email, price_per_night, max_guests")
     .eq("status", "active")
     .order("updated_at", { ascending: false })
     .limit(5000);
   if (error) return res.status(500).send("Could not build sitemap");
 
   const xmlEsc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const rows = (data ?? []).filter((p) => !SEED_HOST_EMAILS.includes(String(p.host_email ?? "").toLowerCase()) && isBrowsable(p));
+  const rows = (data ?? []).filter(
+    (p) =>
+      !SEED_HOST_EMAILS.includes(String(p.host_email ?? "").toLowerCase()) &&
+      isBrowsable(p) &&
+      // Skip listings that cannot be booked or would be thin pages: no price, no photo, no guest capacity.
+      Number(p.price_per_night) > 0 &&
+      Number(p.max_guests) > 0 &&
+      toImages(p.images).length > 0,
+  );
   const urls = rows
     .map((p) => {
       const loc = `${SITE}${propertyPath(p.id, p.title, p.city)}`;

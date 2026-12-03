@@ -60,7 +60,7 @@ export function RelatedGuides({ currentSlug }: { currentSlug: string }) {
       </ul>
       <p className="mt-6 text-sm text-muted-foreground">
         Looking for a place to stay?{" "}
-        <Link to="/goa-stays" className="text-ember hover:underline">Browse verified stays in Goa</Link>
+        <Link to="/goa/stays" className="text-ember hover:underline">Browse verified stays in Goa</Link>
         {" · "}
         <Link to="/airbnb-alternative" className="text-ember hover:underline">Why hosts and guests choose Wayzyy</Link>
         {" · "}

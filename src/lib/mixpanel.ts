@@ -5,8 +5,15 @@ const TOKEN = "e17e1efcd41481c832fd76b2568f6548";
 mixpanel.init(TOKEN, {
   track_pageview: false, // we fire manually so we can add properties
   persistence: "localStorage",
-  ignore_dnt: true,
+  ignore_dnt: false, // respect the browser's Do Not Track setting
+  // Off until the visitor accepts analytics (see src/lib/consent.ts).
+  opt_out_tracking_by_default: (() => {
+    try { return localStorage.getItem("wayzyy_consent") !== "granted"; } catch { return true; }
+  })(),
 });
+
+export const setMixpanelConsent = (granted: boolean) =>
+  granted ? mixpanel.opt_in_tracking() : mixpanel.opt_out_tracking();
 
 export const mp = {
   /** Track each SPA route without sending contact details. */
@@ -55,10 +62,9 @@ export const mp = {
       audience,
       email_domain: email.split("@")[1] ?? "",
     });
-    // also identify the user by email
-    mixpanel.identify(email);
+    // Do not identify by email or store it as a profile property: the address
+    // stays out of analytics (only the email domain above is sent).
     mixpanel.people.set({
-      $email: email,
       audience,
       signup_date: new Date().toISOString(),
     });

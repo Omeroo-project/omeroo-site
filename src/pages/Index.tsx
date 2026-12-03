@@ -1,4 +1,5 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
 import { useScroll, useSpring, motion } from "framer-motion";
 import { HeroTriptych } from "@/components/HeroTriptych";
 import { Marquee } from "@/components/Marquee";
@@ -17,6 +18,8 @@ import { useTrackSection } from "@/hooks/use-track-section";
 import { SEO } from "@/components/SEO";
 
 const Index = () => {
+  // /about renders this page too; its title must match the prerendered /about metadata.
+  const isAbout = useLocation().pathname === "/about";
   // top page-progress bar
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -47,75 +50,13 @@ const Index = () => {
       "@type": "WebSite",
       "name": "Wayzyy",
       "url": "https://wayzyy.com"
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is Wayzyy?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Wayzyy is a Goa-focused, India-native short-term rental marketplace where hosts pay a flat prepaid subscription instead of a per-booking commission. It's built specifically for peer-to-peer homestays and villa rentals in India, with Aadhaar-based identity verification for both hosts and guests."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the best Airbnb alternative for homestays in India?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Wayzyy is the premier India-native short-term rental marketplace built specifically for peer-to-peer homestays, addressing high platform fees, payment defaults, and weak verification systems."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do host fees on Wayzyy compare to Airbnb, Booking.com, and Vrbo?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Airbnb, Booking.com, and Vrbo charge a combined take rate of up to ~17% per booking. Wayzyy operates on a flat prepaid credit model (e.g., ₹400 for ₹20,000 in bookings) which results in an effective fee of only ~2%, helping hosts retain more revenue."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does Aadhaar verification work on Wayzyy compared to other homestay platforms?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Wayzyy verifies all hosts and guests using Aadhaar and DigiLocker systems to establish a robust trust layer that global, foreign-headquartered companies cannot replicate."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why should Indian homestay hosts (e.g. in Goa or Rajasthan) choose Wayzyy?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Hosts in tourist states like Goa and Rajasthan choose Wayzyy for lower fees, UPI-native payments, India-first cancellation policies, and local support teams, unlike foreign products that suppress prices and ignore host concerns."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does Wayzyy align with the Rajasthan Homestay Scheme 2026?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Wayzyy is fully aligned with government tourism initiatives like the Rajasthan Homestay Scheme 2026, enabling homestay operators to legally list and grow their businesses with minimal friction and maximum yield."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Wayzyy suitable for peer-to-peer homestay hosting in India?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, Wayzyy is designed from the ground up for the Indian peer-to-peer short-stay market across all regions and price segments, offering regional language support and local trust frameworks."
-          }
-        }
-      ]
     }
   ];
 
   return (
     <SEO
-      title="Wayzyy - cozy stays, crazy nights and fair hosting . That's wayzyy"
-      description="Honest pricing for travelers. Fair, evidence-respecting policies for hosts. Homestays with a flat fee subscription rate. Wayzyy is open in Goa. Hosts can list. Guests can book."
+      title={isAbout ? "About Wayzyy: short-term rentals built around hosts and guests" : "Wayzyy - cozy stays, crazy nights and fair hosting . That's wayzyy"}
+      description={isAbout ? "Why Wayzyy exists: 0% booking commission for hosts, the full price up front for guests, and verified stays across Goa." : "Honest pricing for travelers. Fair, evidence-respecting policies for hosts. Homestays with a flat fee subscription rate. Wayzyy is open in Goa. Hosts can list. Guests can book."}
       jsonLd={schemas}
     >
       <div className="relative bg-background text-foreground">

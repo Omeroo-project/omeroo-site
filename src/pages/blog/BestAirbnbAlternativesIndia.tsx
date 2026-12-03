@@ -160,7 +160,7 @@ export default function BestAirbnbAlternativesIndia() {
         </ul>
         <p>
           We're starting in Goa and expanding across India state by state.{" "}
-          <Link to="/goa-stays" className={ext}>
+          <Link to="/goa/stays" className={ext}>
             Browse verified Goa stays
           </Link>
           , or read how we compare in{" "}
