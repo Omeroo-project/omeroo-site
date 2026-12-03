@@ -58,7 +58,6 @@ const staticRoutes = [
   { url: '/grand-prix', priority: '0.7', changefreq: 'weekly' },
   { url: '/blog', priority: '0.9', changefreq: 'daily' },
   { url: '/explore', priority: '0.8', changefreq: 'monthly' },
-  { url: '/goa-stays', priority: '0.9', changefreq: 'daily' },
   { url: '/privacy', priority: '0.5', changefreq: 'yearly' },
   { url: '/payment-refund', priority: '0.5', changefreq: 'yearly' },
   { url: '/host-terms', priority: '0.5', changefreq: 'yearly' },

@@ -5,7 +5,7 @@ const TOKEN = "e17e1efcd41481c832fd76b2568f6548";
 mixpanel.init(TOKEN, {
   track_pageview: false, // we fire manually so we can add properties
   persistence: "localStorage",
-  ignore_dnt: true,
+  ignore_dnt: false, // respect the browser's Do Not Track setting
 });
 
 export const mp = {
@@ -55,10 +55,9 @@ export const mp = {
       audience,
       email_domain: email.split("@")[1] ?? "",
     });
-    // also identify the user by email
-    mixpanel.identify(email);
+    // Do not identify by email or store it as a profile property: the address
+    // stays out of analytics (only the email domain above is sent).
     mixpanel.people.set({
-      $email: email,
       audience,
       signup_date: new Date().toISOString(),
     });

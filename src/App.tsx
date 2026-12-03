@@ -7,7 +7,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -143,7 +143,6 @@ const WaitlistChooser = lazy(() => import("./pages/WaitlistChooser"));
 const WaitlistTravelers = lazy(() => import("./pages/WaitlistTravelers"));
 const HostOnboardingDoc = lazy(() => import("./pages/HostOnboardingDoc"));
 import ExploreStays from "./pages/ExploreStays";
-const GoaStaysPublic = lazy(() => import("./pages/GoaStaysPublic"));
 const VerifyIdentity = lazy(() => import("./pages/VerifyIdentity"));
 const HostPricing = lazy(() => import("./pages/HostPricing"));
 const PropertyDetail = lazy(() => import("./pages/PropertyDetail"));
@@ -192,7 +191,7 @@ const App = () => (
               {/* Public, no-login, live-data-only browse page for sending a
                   clean link to a client - never mixes in MOCK_PROPERTIES or
                   the two seed/demo host accounts the way /stays does. */}
-              <Route path="/goa-stays" element={<GoaStaysPublic />} />
+              <Route path="/goa-stays" element={<Navigate to="/goa/stays" replace />} />
               {/* Place and type pages: /goa/stays, /anjuna/stays, /goa/stays/villas ... */}
               <Route path="/:place/stays" element={<PlaceStays />} />
               <Route path="/:place/stays/:cat" element={<PlaceStays />} />

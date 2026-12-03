@@ -229,7 +229,7 @@ function ComparisonCalculator() {
           </div>
         </div>
         <Link
-          to="/goa-stays"
+          to="/goa/stays"
           className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black px-4 py-2 text-xs font-bold transition-all shadow-md"
         >
           Browse Stays in Goa <ArrowRight className="w-3.5 h-3.5" />
@@ -631,7 +631,7 @@ export default function AirbnbPricingUpdate15PercentFee() {
           </p>
         </div>
         <Link
-          to="/goa-stays"
+          to="/goa/stays"
           className="inline-flex items-center gap-2 rounded-2xl bg-ember hover:bg-ember/90 text-white font-bold px-6 py-3.5 text-sm transition-all shadow-lg shadow-ember/30 shrink-0"
         >
           Explore Goa Stays <ArrowRight className="w-4 h-4" />

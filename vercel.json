@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/goa-stays", "destination": "/goa/stays", "permanent": true }
+  ],
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
